@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111318">
+  <title>Almuerzos y Típicos Niña Isa — Sabor casero</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#101216;--panel:#191c22;--panel2:#20242c;--text:#f7f7f4;--muted:#a7abb4;--accent:#ff7043;--accent2:#ffb14a;--line:#2d323c}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
+    button,input,textarea{font:inherit}button{cursor:pointer}.container{width:min(1160px,92%);margin:auto}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:#101216eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff0d}
+    .brand{font:800 25px Outfit,sans-serif;letter-spacing:1px}.brand span{color:var(--accent)}.navlinks{display:flex;gap:25px}.navlinks a{color:#d9dbe0;text-decoration:none;font-size:14px}.navlinks a:hover{color:var(--accent)}
+    .btn{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(110deg,var(--accent),var(--accent2));color:#171717;font-weight:800;box-shadow:0 8px 24px #ff704333;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ff704355}
+    .daily-verse{margin:26px auto 0;padding:20px 24px;border:1px solid #d9a85c44;border-radius:20px;background:linear-gradient(115deg,#28231f,#1b2028);display:flex;align-items:center;gap:18px;box-shadow:0 12px 35px #0003;position:relative;overflow:hidden}
+    .daily-verse:after{content:"✦";position:absolute;right:22px;top:-22px;font-size:100px;color:#ffb14a12;pointer-events:none}
+    .verse-mark{width:48px;height:48px;flex:none;border-radius:15px;display:grid;place-items:center;background:#ffb14a1c;color:var(--accent2);font-size:24px}
+    .verse-label{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);font-weight:800;margin-bottom:6px}
+    .verse-text{font:500 clamp(15px,2vw,18px)/1.5 Outfit,sans-serif;color:#fff;max-width:900px}
+    .verse-ref{font-size:12px;color:#c6b79f;margin-top:7px}
+    .verse-date{margin-left:auto;white-space:nowrap;color:#a7abb4;font-size:11px;z-index:1}
+    @media(max-width:600px){.daily-verse{align-items:flex-start;padding:17px;gap:12px}.verse-mark{width:40px;height:40px}.verse-date{display:none}}
+    .hero{min-height:570px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:25px;padding:55px 0 70px;position:relative}
+    .eyebrow{color:var(--accent2);font-size:12px;letter-spacing:2.5px;text-transform:uppercase;font-weight:800}.hero h1{font:800 clamp(44px,6vw,76px)/.98 Outfit,sans-serif;margin:17px 0 20px;max-width:650px}.hero h1 em{font-style:normal;color:var(--accent)}.hero p{color:var(--muted);line-height:1.8;max-width:490px}.hero-actions{display:flex;gap:13px;align-items:center;margin-top:28px}.outline{border:1px solid #454b56;background:transparent;color:white;border-radius:999px;padding:12px 20px}
+    .hero-art{position:relative;min-height:420px;display:grid;place-items:center}.hero-art img{width:min(100%,490px);aspect-ratio:1;object-fit:cover;border-radius:50%;filter:drop-shadow(0 25px 35px #0009);animation:float 5s ease-in-out infinite}
+    .float-tag{position:absolute;padding:12px 17px;background:#252a32;border:1px solid #ffffff18;border-radius:15px;box-shadow:0 12px 35px #0006;animation:float 4s ease-in-out infinite}.float-tag.one{left:0;top:20%}.float-tag.two{right:0;bottom:18%;animation-delay:1s}
+    @keyframes float{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-17px) rotate(1deg)}}
+    .orb{position:fixed;z-index:-1;border-radius:50%;filter:blur(2px);opacity:.13;pointer-events:none;animation:drift 13s ease-in-out infinite alternate}.orb.a{width:190px;height:190px;background:var(--accent);top:15%;left:-90px}.orb.b{width:250px;height:250px;background:#ffb14a;right:-130px;top:55%;animation-delay:2s}@keyframes drift{to{transform:translate(65px,-55px) scale(1.15)}}
+    .section{padding:48px 0 70px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:25px}.section h2{font:700 clamp(30px,4vw,42px) Outfit;margin:8px 0}.section-head p{color:var(--muted);margin:0}
+    .filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid var(--line);background:var(--panel);color:#d9dbe0;border-radius:999px;padding:9px 16px}.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:#171717;font-weight:800}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:19px}.product{background:var(--panel);border:1px solid #ffffff0b;border-radius:22px;overflow:hidden;transition:.3s;position:relative}.product:hover{transform:translateY(-7px);border-color:#ff704366;box-shadow:0 18px 40px #0005}.product img{width:100%;height:205px;object-fit:cover;display:block}.product-info{padding:17px}.product-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.product h3{font:700 20px Outfit;margin:0 0 7px}.product p{font-size:13px;line-height:1.55;color:var(--muted);margin:0 0 17px}.price{color:var(--accent2);font-weight:800;white-space:nowrap}.add{width:36px;height:36px;border:0;border-radius:50%;background:var(--accent);font-size:22px;font-weight:700;color:#171717;flex:none}
+    .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:40px;background:var(--panel);border-radius:18px}
+    .search-row{display:flex;gap:12px;align-items:center;margin:0 0 22px;max-width:560px}
+    .search-box{width:100%;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:999px;padding:14px 19px;outline:none}
+    .search-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px #ff704322}
+    .skeleton{background:linear-gradient(100deg,#20242c 25%,#303641 38%,#20242c 38%,#20242c 100%);background-size:200% 100%;animation:shimmer 1.25s ease-in-out infinite}
+    @keyframes shimmer{to{background-position-x:-200%}}
+    .skeleton-card{background:var(--panel);border:1px solid #ffffff0b;border-radius:22px;overflow:hidden}
+    .skeleton-photo{height:205px}.skeleton-line{height:13px;border-radius:8px;margin:12px 17px}.skeleton-line.short{width:42%}.skeleton-line.medium{width:68%}.skeleton-foot{height:34px;width:34px;border-radius:50%;margin:15px 17px 18px auto}
+    .pagination{display:flex;justify-content:center;align-items:center;gap:12px;margin-top:28px}.pagination button{border:1px solid var(--line);background:var(--panel);color:white;border-radius:999px;padding:11px 19px}.pagination button:disabled{opacity:.45;cursor:not-allowed}
+    .pagination span{font-size:12px;color:var(--muted)}
+    .banner{background:linear-gradient(110deg,#29232a,#30241f);border:1px solid #ff704333;border-radius:25px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{font:700 30px Outfit;margin:0 0 8px}.banner p{color:var(--muted);margin:0}
+    footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .cart-fab{position:fixed;right:22px;bottom:22px;z-index:30;border:0;border-radius:50px;padding:15px 20px;background:var(--accent);color:#171717;font-weight:800;box-shadow:0 10px 35px #0008}.count{background:#171717;color:white;border-radius:20px;padding:3px 7px;margin-left:5px}
+    .overlay{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:.25s}.overlay.show{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:41;right:0;top:0;height:100dvh;width:min(440px,100%);background:#171a20;padding:24px;transform:translateX(105%);transition:.3s;overflow:auto;border-left:1px solid var(--line)}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:var(--panel2);color:white;border-radius:50%;width:38px;height:38px;font-size:20px}.cart-line{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cart-line img{width:65px;height:65px;object-fit:cover;border-radius:12px}.cart-line .meta{flex:1}.cart-line small{color:var(--muted)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;background:var(--panel2);color:white;border-radius:8px;width:26px;height:26px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:22px 0}.field{width:100%;background:#22262e;color:white;border:1px solid #3a404b;border-radius:12px;padding:13px;margin:7px 0 13px;outline:none}.field:focus{border-color:var(--accent)}.full{width:100%}.hint{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;z-index:60;left:50%;bottom:90px;transform:translate(-50%,20px);background:#f7f7f4;color:#151515;padding:12px 18px;border-radius:30px;font-weight:700;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+    @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px;text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:300px}.hero-art img{max-width:330px}.float-tag.one{left:3%}.float-tag.two{right:2%}.grid{grid-template-columns:repeat(2,1fr)}.product img{height:155px}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:480px){.grid{grid-template-columns:1fr}.product img{height:210px}.hero h1{font-size:48px}.banner{align-items:flex-start;flex-direction:column}.brand{font-size:22px}}
+  </style>
+</head>
+<body>
+  <div class="orb a"></div><div class="orb b"></div>
+  <header class="nav"><div class="container" style="display:flex;align-items:center;justify-content:space-between">
+    <div class="brand">NIÑA ISA<span>.</span></div>
+    <nav class="navlinks"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#contacto">Contacto</a></nav>
+    <button class="btn" onclick="openCart()">Ver pedido 🛒</button>
+  </div></header>
+  <main>
+    <section class="container" aria-label="Versículo del día">
+      <div class="daily-verse">
+        <div class="verse-mark">✝</div>
+        <div style="min-width:0;flex:1">
+          <div class="verse-label">Palabra de Dios · Versículo del día</div>
+          <div class="verse-text" id="dailyVerseText">Cargando palabra del día…</div>
+          <div class="verse-ref" id="dailyVerseRef"></div>
+        </div>
+        <div class="verse-date" id="dailyVerseDate"></div>
+      </div>
+    </section>
+    <section class="container hero" id="inicio">
+      <div><div class="eyebrow">Almuerzos y comida típica</div><h1>El sabor de casa, <em>en cada plato.</em></h1>
+        <p>Disfruta almuerzos y comida típica preparada con cariño. Elige tus favoritos y haz tu pedido fácilmente.</p>
+        <div class="hero-actions"><a class="btn" href="#menu" style="text-decoration:none">Explorar menú ↗</a><button class="outline" onclick="openCart()">Mi carrito</button></div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=900&q=85" alt="Hamburguesa artesanal">
+        <div class="float-tag one">🔥 <b>Recién preparado</b></div><div class="float-tag two">⭐ <b>¡Mucho sabor!</b></div>
+      </div>
+    </section>
+    <section class="container section" id="menu">
+      <div class="section-head"><div><div class="eyebrow">Elige tu favorito</div><h2>Menú de Niña Isa</h2><p>Precios en dólares estadounidenses (USD).</p></div><span class="hint" id="connection">Conectando con Firebase…</span></div>
+      <div class="search-row"><input id="productSearch" class="search-box" type="search" placeholder="Buscar hamburguesas, bebidas..." autocomplete="off" aria-label="Buscar productos"></div>
+      <div class="filters" id="filters"></div><div class="grid" id="products"></div>
+      <div class="pagination" id="pagination" hidden><button id="loadMore">Cargar más</button><span id="pageInfo"></span></div>
+    </section>
+    <section class="container section" id="contacto"><div class="banner"><div><h2>¿Ya se te antojó?</h2><p>Arma tu pedido y envíanoslo directamente por WhatsApp.</p></div><button class="btn" onclick="openCart()">Pedir ahora →</button></div></section>
+  </main>
+  <footer><div class="container footer-inner"><div class="brand">NIÑA ISA<span>.</span></div><div>© <span id="year"></span> Almuerzos y Típicos Niña Isa. Hecho con cariño.</div><div>Pedidos por WhatsApp</div></div></footer>
+  <button class="cart-fab" onclick="openCart()">🛒 Mi pedido <span class="count" id="cartCount">0</span></button>
+  <div class="overlay" id="overlay" onclick="closeCart()"></div>
+  <aside class="drawer" id="drawer"><div class="drawer-head"><h2 style="font-family:Outfit">Tu pedido 🛒</h2><button class="close" onclick="closeCart()">×</button></div>
+    <div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
+    <h3 style="font-family:Outfit">Datos de entrega</h3>
+    <input class="field" id="customerName" placeholder="Tu nombre">
+    <input class="field" id="customerPhone" placeholder="Tu teléfono">
+    <textarea class="field" id="customerAddress" rows="2" placeholder="Dirección o punto de referencia"></textarea>
+    <textarea class="field" id="customerNotes" rows="2" placeholder="Indicaciones adicionales (opcional)"></textarea>
+    <button class="btn full" onclick="checkout()">Enviar pedido por WhatsApp</button>
+    <p class="hint">Al enviar, se abrirá WhatsApp con el resumen de tu pedido. Si Firebase está configurado, también se guardará el pedido en la base de datos.</p>
+  </aside>
+  <div class="toast" id="toast"></div>
+
+  <script type="module">
+    // 1) Reemplaza estos valores con los datos de tu proyecto Firebase.
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, getDocs, addDoc, serverTimestamp, query, orderBy, startAfter, limit, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROJECT_ID",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "TU_MESSAGING_SENDER_ID",
+      appId: "TU_APP_ID"
+    };
+    const WHATSAPP_NUMBER = "50300000000"; // Número con código de país, solo dígitos.
+    let db = null, firebaseReady = false;
+    let products = [], cart = [];
+    let activeCategory = "Todos";
+    const PAGE_SIZE = 9;
+    let lastProductDoc = null, hasMoreProducts = false, loadingProducts = false;
+    let searchTimer = null, searchTerm = "", requestToken = 0;
+    let activeRequestKey = "";
+    const productRequestCache = new Map();
+
+    const demoProducts = [
+      {id:"demo1",name:"Burger clásica",description:"Carne jugosa, queso cheddar, vegetales frescos y salsa especial.",price:5.50,category:"Hamburguesas",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&q=80",available:true},
+      {id:"demo2",name:"Papas especiales",description:"Papas crujientes con queso y un toque de nuestra salsa.",price:3.00,category:"Acompañamientos",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700&q=80",available:true},
+      {id:"demo3",name:"Pizza pepperoni",description:"Queso fundido, pepperoni y masa horneada al momento.",price:8.00,category:"Pizzas",image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=700&q=80",available:true},
+      {id:"demo4",name:"Hot dog especial",description:"Salchicha, aderezos, cebolla crujiente y mucho sabor.",price:3.75,category:"Snacks",image:"https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=700&q=80",available:true},
+      {id:"demo5",name:"Alitas BBQ",description:"Alitas bañadas en salsa BBQ, acompañadas de dip.",price:6.50,category:"Snacks",image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=700&q=80",available:true},
+      {id:"demo6",name:"Limonada",description:"Bebida refrescante preparada con limón natural.",price:1.75,category:"Bebidas",image:"https://images.unsplash.com/photo-1513558161293-cdad765edfd47?w=700&q=80",available:true}
+    ];
+
+    const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
+    const escapeHTML = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+    function notify(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+    function validConfig(){return firebaseConfig.apiKey!=="TU_API_KEY" && firebaseConfig.projectId!=="TU_PROJECT_ID"}
+    function showSkeletons(count=6){
+      document.getElementById("products").innerHTML=Array.from({length:count},()=>`
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-photo"></div>
+        <div class="skeleton skeleton-line medium"></div><div class="skeleton skeleton-line short"></div>
+        <div class="skeleton skeleton-foot"></div></div>`).join("");
+    }
+    function updatePagination(){
+      const wrap=document.getElementById("pagination");
+      wrap.hidden=!firebaseReady || (!hasMoreProducts && products.length===0);
+      document.getElementById("loadMore").disabled=loadingProducts || !hasMoreProducts;
+      document.getElementById("loadMore").textContent=loadingProducts?"Cargando…":"Cargar más";
+      document.getElementById("pageInfo").textContent=products.length?`${products.length} productos cargados`:"";
+    }
+    async function loadProductPage({reset=false}={}){
+      if(!firebaseReady || loadingProducts)return;
+      if(!reset && !hasMoreProducts)return;
+      const key=`${searchTerm.toLowerCase()}|${reset?"first":"next"}|${lastProductDoc?.id||""}`;
+      if(activeRequestKey===key)return;
+      if(productRequestCache.has(key)){
+        const cached=productRequestCache.get(key);
+        if(reset)products=cached.items;else products=[...products,...cached.items.filter(x=>!products.some(p=>p.id===x.id))];
+        lastProductDoc=cached.lastDoc;hasMoreProducts=cached.hasMore;renderFilters();renderProducts();updatePagination();return;
+      }
+      loadingProducts=true;activeRequestKey=key;const token=++requestToken;const termAtRequest=searchTerm;updatePagination();
+      if(reset)showSkeletons();
+      try{
+        const constraints=[];
+        const term=searchTerm.trim().toLowerCase();
+        if(term){
+          constraints.push(orderBy("nameLower"),where("nameLower",">=",term),where("nameLower","<=",term+"\\uf8ff"));
+        }else constraints.push(orderBy("nameLower"));
+        if(!reset && lastProductDoc)constraints.push(startAfter(lastProductDoc));
+        constraints.push(limit(PAGE_SIZE));
+        const snap=await getDocs(query(collection(db,"products"),...constraints));
+        if(token!==requestToken)return;
+        const page=snap.docs.map(d=>({id:d.id,...d.data()}));
+        const visible=page.filter(p=>p.available!==false);
+        products=reset?visible:[...products,...visible.filter(x=>!products.some(p=>p.id===x.id))];
+        lastProductDoc=snap.docs.length?snap.docs[snap.docs.length-1]:lastProductDoc;
+        hasMoreProducts=snap.docs.length===PAGE_SIZE;
+        productRequestCache.set(key,{items:visible,lastDoc:lastProductDoc,hasMore:hasMoreProducts});
+        // Mantiene la caché acotada para no acumular páginas indefinidamente.
+        if(productRequestCache.size>30)productRequestCache.delete(productRequestCache.keys().next().value);
+        renderFilters();renderProducts();
+      }catch(e){
+        console.error("Error cargando productos:",e);
+        document.getElementById("products").innerHTML='<div class="empty">No se pudo cargar el menú. Revisa la conexión y el índice de Firestore para nameLower.</div>';
+        hasMoreProducts=false;
+      }finally{
+        if(token===requestToken){
+          loadingProducts=false;activeRequestKey="";updatePagination();
+          // Si el usuario cambió la búsqueda mientras la petición anterior seguía activa,
+          // ejecuta una sola carga con el término más reciente.
+          if(searchTerm!==termAtRequest){loadProductPage({reset:true})}
+        }
+      }
+    }
+    async function initFirebase(){
+      if(!validConfig()){
+        document.getElementById("connection").textContent="Modo de vista previa · configura Firebase";
+        products=demoProducts;hasMoreProducts=false;renderFilters();renderProducts();return;
+      }
+      try{
+        const app=initializeApp(firebaseConfig);db=getFirestore(app);firebaseReady=true;
+        document.getElementById("connection").textContent="● Firebase conectado";
+        await loadProductPage({reset:true});
+      }catch(e){
+        console.error(e);document.getElementById("connection").textContent="No se pudo conectar · vista previa";
+        firebaseReady=false;products=demoProducts;renderFilters();renderProducts();
+      }
+    }
+    function scheduleSearch(value){
+      clearTimeout(searchTimer);
+      searchTimer=setTimeout(()=>{
+        const next=value.trim().toLowerCase();
+        if(next===searchTerm)return;
+        searchTerm=next;lastProductDoc=null;hasMoreProducts=true;products=[];productRequestCache.clear();
+        if(firebaseReady)loadProductPage({reset:true});
+        else renderProducts();
+      },350);
+    }
+    function renderFilters(){
+      const cats=["Todos",...new Set(products.map(p=>p.category||"Otros"))];
+      document.getElementById("filters").innerHTML=cats.map(c=>`<button class="filter ${c===activeCategory?"active":""}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>`).join("");
+      document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.cat;renderFilters();renderProducts()}));
+    }
+    function renderProducts(){
+      const list=products.filter(p=>(activeCategory==="Todos"||(p.category||"Otros")===activeCategory)&&p.available!==false&&(!searchTerm || `${p.name||""} ${p.description||""} ${p.category||""}`.toLowerCase().includes(searchTerm)));
+      document.getElementById("products").innerHTML=list.length?list.map(p=>`
+        <article class="product"><picture>
+          ${p.imageAvif?`<source srcset="${escapeHTML(p.imageAvif)}" type="image/avif">`:""}
+          ${p.imageWebp?`<source srcset="${escapeHTML(p.imageWebp)}" type="image/webp">`:""}
+          <img src="${escapeHTML(p.image||p.imageWebp||p.imageAvif||"https://placehold.co/700x450?text=Comida")}" alt="${escapeHTML(p.name)}" loading="lazy" decoding="async">
+        </picture>
+          <div class="product-info"><div class="product-top"><div><h3>${escapeHTML(p.name)}</h3><span class="price">${money(Number(p.price)||0)}</span></div>
+          <button class="add" aria-label="Agregar ${escapeHTML(p.name)}" data-add="${escapeHTML(p.id)}">+</button></div>
+          <p>${escapeHTML(p.description||"Delicioso y preparado para ti.")}</p></div></article>`).join(""):'<div class="empty">No hay productos que coincidan con tu búsqueda.</div>';
+      document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.add)));
+    }
+    function addToCart(id){
+      const p=products.find(x=>String(x.id)===String(id));if(!p)return;
+      const found=cart.find(x=>String(x.id)===String(id));found?found.qty++:cart.push({...p,qty:1});renderCart();notify("¡Agregado a tu pedido!");
+    }
+    function changeQty(id,delta){const item=cart.find(x=>String(x.id)===String(id));if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));renderCart()}
+    function renderCart(){
+      const qty=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+      document.getElementById("cartCount").textContent=qty;document.getElementById("cartTotal").textContent=money(total);
+      document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><img src="${escapeHTML(x.image||"")}" alt=""><div class="meta"><b>${escapeHTML(x.name)}</b><br><small>${money(x.price)} c/u</small></div><div class="qty"><button data-minus="${escapeHTML(x.id)}">−</button><b>${x.qty}</b><button data-plus="${escapeHTML(x.id)}">+</button></div></div>`).join(""):'<div class="empty">Tu carrito está vacío. ¡Agrega algo rico!</div>';
+      document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.minus,-1));document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.plus,1));
+    }
+    window.openCart=()=>{document.getElementById("drawer").classList.add("show");document.getElementById("overlay").classList.add("show")};
+    window.closeCart=()=>{document.getElementById("drawer").classList.remove("show");document.getElementById("overlay").classList.remove("show")};
+    window.checkout=async()=>{
+      if(!cart.length)return notify("Agrega productos antes de pedir.");
+      const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),notes=document.getElementById("customerNotes").value.trim();
+      if(!name||!phone||!address)return notify("Completa nombre, teléfono y dirección.");
+      const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
+      const order={customer:{name,phone,address},items:cart.map(x=>({productId:x.id,name:x.name,price:Number(x.price),quantity:x.qty})),notes,total,status:"pendiente",createdAt:serverTimestamp()};
+      if(firebaseReady){try{await addDoc(collection(db,"orders"),order)}catch(e){console.error(e);notify("No se guardó en Firebase; se abrirá WhatsApp.")}}
+      const lines=cart.map(x=>`• ${x.qty} x ${x.name} — ${money(x.price*x.qty)}`).join("\n");
+      const message=`🍔 *NUEVO PEDIDO*\n\n${lines}\n\n*Total: ${money(total)}*\n\n👤 ${name}\n📞 ${phone}\n📍 ${address}\n${notes?`📝 ${notes}\n`:""}\n¡Gracias!`;
+      const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url,"_blank","noopener");cart=[];renderCart();closeCart();notify("Pedido preparado para WhatsApp.");
+    };
+    // Versículos breves de dominio público (Reina-Valera 1909).
+    // La selección depende del día local: cambia automáticamente cada medianoche,
+    // sin llamadas a APIs ni costos adicionales.
+    const dailyVerses = [
+      {text:"Jehová es mi pastor; nada me faltará.",ref:"Salmos 23:1"},
+      {text:"Todo lo puedo en Cristo que me fortalece.",ref:"Filipenses 4:13"},
+      {text:"Este es el día que hizo Jehová: nos gozaremos y alegraremos en él.",ref:"Salmos 118:24"},
+      {text:"Fíate de Jehová de todo tu corazón, y no estribes en tu prudencia.",ref:"Proverbios 3:5"},
+      {text:"El amor nunca deja de ser.",ref:"1 Corintios 13:8"},
+      {text:"Esforzaos y cobrad ánimo; no temáis, ni tengáis miedo.",ref:"Deuteronomio 31:6"},
+      {text:"Encomienda á Jehová tu camino, y espera en él; y él hará.",ref:"Salmos 37:5"},
+      {text:"La paz os dejo, mi paz os doy.",ref:"Juan 14:27"},
+      {text:"Mas buscad primeramente el reino de Dios y su justicia.",ref:"Mateo 6:33"},
+      {text:"Clama á mí, y te responderé, y te enseñaré cosas grandes y dificultosas que tú no sabes.",ref:"Jeremías 33:3"},
+      {text:"Dad gracias en todo; porque esta es la voluntad de Dios.",ref:"1 Tesalonicenses 5:18"},
+      {text:"El que es fiel en lo muy poco, también en lo más es fiel.",ref:"Lucas 16:10"},
+      {text:"Con Dios haremos proezas.",ref:"Salmos 60:12"},
+      {text:"Jehová te bendiga, y te guarde.",ref:"Números 6:24"},
+      {text:"No nos cansemos, pues, de hacer bien; que á su tiempo segaremos.",ref:"Gálatas 6:9"},
+      {text:"Porque por fe andamos, no por vista.",ref:"2 Corintios 5:7"},
+      {text:"El corazón alegre hermosea el rostro.",ref:"Proverbios 15:13"},
+      {text:"En el día que temo, yo en ti confío.",ref:"Salmos 56:3"},
+      {text:"Dios es nuestro amparo y fortaleza, nuestro pronto auxilio en las tribulaciones.",ref:"Salmos 46:1"},
+      {text:"Y sobre todas estas cosas vestíos de caridad, la cual es el vínculo de la perfección.",ref:"Colosenses 3:14"},
+      {text:"La blanda respuesta quita la ira.",ref:"Proverbios 15:1"}
+    ];
+    function renderDailyVerse(){
+      const now=new Date();
+      const start=new Date(now.getFullYear(),0,0);
+      const dayOfYear=Math.floor((now-start)/86400000);
+      const verse=dailyVerses[dayOfYear%dailyVerses.length];
+      document.getElementById("dailyVerseText").textContent=`“${verse.text}”`;
+      document.getElementById("dailyVerseRef").textContent=verse.ref+" · Reina-Valera 1909";
+      document.getElementById("dailyVerseDate").textContent=now.toLocaleDateString("es-SV",{day:"numeric",month:"short",year:"numeric"});
+    }
+    renderDailyVerse();
+
+    document.getElementById("year").textContent=new Date().getFullYear();
+    document.getElementById("productSearch").addEventListener("input",e=>scheduleSearch(e.target.value));
+    document.getElementById("loadMore").addEventListener("click",()=>loadProductPage());
+    renderCart();initFirebase();
+  </script>
+</body>
+</html>
