@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#f4efe5">
+  <meta name="theme-color" content="#F5EFE6">
   <title>Almuerzos y Típicos Niña Isa — Sabor casero</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
     :root{--bg:#101216;--panel:#191c22;--panel2:#20242c;--text:#f7f7f4;--muted:#a7abb4;--accent:#ff7043;--accent2:#ffb14a;--line:#2d323c}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
@@ -141,7 +141,64 @@
     }
     @media(prefers-reduced-motion:reduce){.orb,.hero-art img,.float-tag{animation:none}}
 
-  </style>
+  
+:root{--bg:#F5EFE6;--panel:#FBF8F2;--panel2:#EEE5D8;--text:#231F20;--muted:#766D63;--accent:#3D5245;--accent2:#B85D43;--line:#DCD1C2}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--text)}
+h1,h2,h3,.brand,.price,.daily-verse .verse-text{font-family:"Playfair Display",Georgia,serif}
+.nav{background:#F5EFE6F2;border-bottom:1px solid var(--line);box-shadow:none}
+.brand{color:var(--text)}.brand span{color:var(--accent2)}
+.navlinks a{color:#514A43}.navlinks a:hover{color:var(--accent2)}
+.btn{background:var(--accent);color:#fff;border-radius:3px;box-shadow:none}.btn:hover{transform:translateY(-2px);box-shadow:0 7px 16px #3d524522}
+.outline,.admin-btn{border:1px solid #BFB3A3;color:var(--text);border-radius:3px}
+.daily-verse{background:#EEE5D8;border:1px solid var(--line);border-radius:3px;box-shadow:none}
+.verse-mark{background:#DCE2D9;color:var(--accent);border-radius:3px}.verse-label,.eyebrow{color:var(--accent)}
+.verse-text{color:var(--text)}.verse-ref,.verse-date{color:var(--muted)}
+.hero h1{font-size:clamp(48px,6.2vw,82px);line-height:1.02;color:var(--text)}.hero h1 em{color:var(--accent2)}
+.hero p{color:var(--muted)}.hero-art img{border-radius:2px;filter:sepia(.08) saturate(.82);box-shadow:12px 12px 0 #DED3C3}
+.float-tag{background:var(--panel);border:1px solid var(--line);border-radius:2px;box-shadow:none;color:var(--text)}.orb{display:none}
+.section h2{font-size:clamp(32px,4vw,46px);color:var(--text)}
+.filter{background:transparent;border:1px solid var(--line);border-radius:2px;color:#5C554D}
+.filter.active,.filter:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.product{background:var(--panel);border:1px solid var(--line);border-radius:2px;box-shadow:none}
+.product:hover{transform:translateY(-4px);border-color:#A99B88;box-shadow:0 8px 20px #4A3B2B12}
+.product img{filter:saturate(.88);transition:filter .35s}.product:hover img{filter:saturate(1)}
+.product h3{font-size:21px;color:var(--text)}.product p{color:var(--muted)}.price{color:var(--accent2);font-size:19px}
+.add{background:var(--accent);color:#fff;border-radius:2px}.add:hover{background:var(--accent2);transform:rotate(90deg)}
+.search-box,.field{background:#FBF8F2;color:var(--text);border:1px solid var(--line);border-radius:2px}
+.search-box:focus,.field:focus{border-color:var(--accent);box-shadow:0 0 0 2px #3D52451A}
+.skeleton{background:linear-gradient(100deg,#EAE1D5 25%,#F7F1E8 38%,#EAE1D5 38%,#EAE1D5 100%);background-size:200% 100%}
+.skeleton-card{background:var(--panel);border:1px solid var(--line);border-radius:2px}
+.pagination button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:2px}
+.banner{background:#EAE2D6;border:1px solid var(--line);border-radius:2px}.banner h2{color:var(--text)}.banner p{color:var(--muted)}
+footer{border-color:var(--line);color:var(--muted)}
+.cart-fab{background:var(--accent);color:#fff;border-radius:3px;box-shadow:0 6px 18px #3D524522}
+.drawer{background:var(--bg);color:var(--text);border-left:1px solid var(--line);box-shadow:-15px 0 45px #231f2012}
+.drawer h2,.drawer h3{color:var(--text)}.close,.qty button{background:#E9E0D4;color:var(--text);border-radius:2px}
+.cart-line{border-bottom:1px solid var(--line)}.cart-line small,.hint{color:var(--muted)}
+.total{border-top:1px solid var(--line);padding-top:16px;font-family:"Playfair Display",Georgia,serif}
+.toast{background:var(--text);color:#fff;border-radius:2px}
+.mobile-nav{background:#FBF8F2!important;border:1px solid var(--line)!important;border-radius:3px!important;box-shadow:0 8px 24px #231f2015}
+.admin-panel,.admin-card{background:var(--panel);border:1px solid var(--line);border-radius:2px;color:var(--text)}
+.admin-actions button{background:#EEE5D8;color:var(--text);border:1px solid var(--line);border-radius:2px}
+.dish-tag{display:inline-block;margin:2px 5px 0 0;padding:4px 7px;border:1px solid #D9CBBB;color:#655E52;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+.checkout-section{padding:18px 0;border-top:1px solid var(--line)}.checkout-section h3{margin:7px 0 14px;font-size:22px}
+.form-label{display:block;font-size:12px;font-weight:700;color:#514A43;margin-top:5px}.form-label span{font-weight:400;color:var(--muted)}
+.delivery-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.delivery-choice{display:flex;align-items:flex-start;gap:9px;padding:12px;border:1px solid var(--line);background:var(--panel);cursor:pointer}
+.delivery-choice:has(input:checked){border-color:var(--accent);background:#E8EDE6}
+.delivery-choice input{accent-color:var(--accent);margin-top:3px}
+.delivery-choice b,.delivery-choice small{display:block}.delivery-choice b{font-size:12px}.delivery-choice small{font-size:10px;color:var(--muted);margin-top:4px}
+.form-error{color:#A33E32;font-size:12px;min-height:17px;margin:0 0 8px}
+.checkout-submit{display:flex;justify-content:space-between;align-items:center;padding:15px 17px}
+.confirmation{padding:26px 0;text-align:center}.confirmation h3{font-size:30px;margin:12px 0}.confirmation p{color:var(--muted);line-height:1.6}
+.confirm-mark{width:56px;height:56px;margin:0 auto 18px;border-radius:50%;display:grid;place-items:center;background:#DCE5D9;color:var(--accent);font-size:28px}
+.confirmation-summary{text-align:left;padding:16px;margin:18px 0;background:var(--panel);border:1px solid var(--line);line-height:1.8;font-size:13px}
+.text-button{margin-top:12px;background:none;border:0;color:var(--muted);padding:12px;cursor:pointer;text-decoration:underline}
+.cart-line-edit{align-items:flex-start}.cart-line-edit .meta{min-width:0}.cart-line-edit .field{font-size:12px;padding:9px;margin:4px 0 0}.cart-line-edit .qty{padding-top:4px;flex:none}
+.cart-line-edit img{width:58px;height:58px}.cart-bump{animation:cartBump .32s ease}@keyframes cartBump{50%{transform:scale(1.07)}}
+@media(max-width:760px){.hero h1{font-size:clamp(42px,11vw,62px)}.product h3{font-size:16px}.product .price{font-size:16px}.delivery-options{grid-template-columns:1fr}.drawer{padding:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
   <div class="orb a"></div><div class="orb b"></div>
@@ -212,15 +269,27 @@
   </nav>
   <button class="cart-fab" onclick="openCart()">🛒 Mi pedido <span class="count" id="cartCount">0</span></button>
   <div class="overlay" id="overlay" onclick="closeCart()"></div>
-  <aside class="drawer" id="drawer"><div class="drawer-head"><h2 style="font-family:Outfit">Tu pedido 🛒</h2><button class="close" onclick="closeCart()">×</button></div>
-    <div id="cartItems"></div><div class="total"><span>Total</span><span id="cartTotal">$0.00</span></div>
-    <h3 style="font-family:Outfit">Datos de entrega</h3>
-    <input class="field" id="customerName" placeholder="Tu nombre">
-    <input class="field" id="customerPhone" placeholder="Tu teléfono">
-    <textarea class="field" id="customerAddress" rows="2" placeholder="Dirección o punto de referencia"></textarea>
-    <textarea class="field" id="customerNotes" rows="2" placeholder="Indicaciones adicionales (opcional)"></textarea>
-    <button class="btn full" onclick="checkout()">Enviar pedido por WhatsApp</button>
-    <p class="hint">Al enviar, se abrirá WhatsApp con el resumen de tu pedido. Si Firebase está configurado, también se guardará el pedido en la base de datos.</p>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head"><div><div class="eyebrow">Su selección</div><h2 id="cartTitle" style="font-family:Outfit">Tu pedido</h2></div><button class="close" aria-label="Cerrar pedido" onclick="closeCart()">×</button></div>
+    <div id="cartItems"></div><div class="total"><span>Total estimado</span><span id="cartTotal">$0.00</span></div>
+    <form id="checkoutForm" novalidate>
+      <div class="checkout-section"><div class="eyebrow">01 · Entrega</div><h3>¿Cómo deseas recibirlo?</h3>
+        <div class="delivery-options">
+          <label class="delivery-choice"><input type="radio" name="fulfillment" value="Recoger en local" checked><span><b>Recoger en local</b><small>Pasas por tu pedido</small></span></label>
+          <label class="delivery-choice"><input type="radio" name="fulfillment" value="Envío a domicilio"><span><b>Envío a domicilio</b><small>Lo llevamos hasta ti</small></span></label>
+        </div>
+      </div>
+      <div class="checkout-section"><div class="eyebrow">02 · Tus datos</div><h3>Información de contacto</h3>
+        <label class="form-label" for="customerName">Nombre completo</label><input class="field" id="customerName" name="name" autocomplete="name" required minlength="2" placeholder="¿A nombre de quién?">
+        <label class="form-label" for="customerPhone">Teléfono / WhatsApp</label><input class="field" id="customerPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required pattern="[0-9+() -]{8,16}" placeholder="Ej. 7000 0000">
+        <div id="addressGroup" hidden><label class="form-label" for="customerAddress">Dirección de entrega</label><textarea class="field" id="customerAddress" name="address" rows="2" placeholder="Colonia, calle, número y referencia"></textarea></div>
+        <label class="form-label" for="customerNotes">Indicaciones generales <span>(opcional)</span></label><textarea class="field" id="customerNotes" name="notes" rows="2" placeholder="Referencia adicional, hora preferida…"></textarea>
+      </div>
+      <p class="form-error" id="formError" role="alert" aria-live="polite"></p>
+      <button class="btn full checkout-submit" type="submit">Confirmar solicitud <span>→</span></button>
+      <p class="hint">Revisaremos tu solicitud por WhatsApp para confirmar disponibilidad y costo de envío.</p>
+    </form>
+    <section class="confirmation" id="confirmation" hidden aria-live="polite"><div class="confirm-mark">✓</div><div class="eyebrow">Solicitud preparada</div><h3>¡Gracias por elegirnos!</h3><p id="confirmationText"></p><div id="confirmationSummary" class="confirmation-summary"></div><button class="btn full" id="sendWhatsAppBtn">Continuar en WhatsApp →</button><button class="text-button full" onclick="closeCart()">Volver al menú</button></section>
   </aside>
   <div class="toast" id="toast"></div>
 
@@ -238,7 +307,7 @@
       messagingSenderId: "538204679052",
       appId: "1:538204679052:web:93916a2948a31c3852c4a9"
     };
-    const WHATSAPP_NUMBER = "50300000000"; // Reemplaza por el WhatsApp real del negocio.
+    const WHATSAPP_NUMBER = "50378991675"; // WhatsApp del negocio: +503 7899 1675.
     const ADMIN_EMAIL = "Foodisa2026@gmail.com";
     let db = null, auth = null, firebaseReady = false, isAdmin = false, currentUser = null;
     let products = [], cart = [];
@@ -250,12 +319,14 @@
     const productRequestCache = new Map();
 
     const demoProducts = [
-      {id:"demo1",name:"Burger clásica",description:"Carne jugosa, queso cheddar, vegetales frescos y salsa especial.",price:5.50,category:"Hamburguesas",image:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=700&q=80",available:true},
-      {id:"demo2",name:"Papas especiales",description:"Papas crujientes con queso y un toque de nuestra salsa.",price:3.00,category:"Acompañamientos",image:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=700&q=80",available:true},
-      {id:"demo3",name:"Pizza pepperoni",description:"Queso fundido, pepperoni y masa horneada al momento.",price:8.00,category:"Pizzas",image:"https://images.unsplash.com/photo-1628840042765-356cda07504e?w=700&q=80",available:true},
-      {id:"demo4",name:"Hot dog especial",description:"Salchicha, aderezos, cebolla crujiente y mucho sabor.",price:3.75,category:"Snacks",image:"https://images.unsplash.com/photo-1612392062631-94dd858cba88?w=700&q=80",available:true},
-      {id:"demo5",name:"Alitas BBQ",description:"Alitas bañadas en salsa BBQ, acompañadas de dip.",price:6.50,category:"Snacks",image:"https://images.unsplash.com/photo-1527477396000-e27163b481c2?w=700&q=80",available:true},
-      {id:"demo6",name:"Limonada",description:"Bebida refrescante preparada con limón natural.",price:1.75,category:"Bebidas",image:"https://images.unsplash.com/photo-1513558161293-cdad765edfd47?w=700&q=80",available:true}
+      {id:"demo1",name:"Yuca frita con chicharrón",description:"Yuca doradita, chicharrón crujiente y curtido de la casa.",price:5.50,category:"Entradas",image:"https://images.unsplash.com/photo-1547592180-85f173990554?w=900&q=85",tags:["Favorito de la casa"],available:true},
+      {id:"demo2",name:"Pupusas revueltas",description:"Tres pupusas de queso, frijol y chicharrón con curtido y salsa.",price:3.75,category:"Platos principales",image:"https://images.unsplash.com/photo-1599974579688-8dbdd335c77f?w=900&q=85",tags:["Tradicional"],available:true},
+      {id:"demo3",name:"Desayuno típico",description:"Huevos al gusto, frijoles molidos, plátano, queso y tortillas.",price:4.75,category:"Platos principales",image:"https://images.unsplash.com/photo-1525351484163-7529414344d8?w=900&q=85",tags:["Favorito de la casa"],available:true},
+      {id:"demo4",name:"Pollo encebollado",description:"Pollo guisado con cebolla, arroz, ensalada fresca y tortillas.",price:6.25,category:"Platos principales",image:"https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=900&q=85",tags:[],available:true},
+      {id:"demo5",name:"Ensalada fresca",description:"Vegetales de temporada, aguacate y aderezo cítrico.",price:3.95,category:"Entradas",image:"https://images.unsplash.com/photo-1512621776951-a57141f2e?w=900&q=85",tags:["Vegetariano"],available:true},
+      {id:"demo6",name:"Horchata de morro",description:"Bebida tradicional, fría y preparada en casa.",price:1.50,category:"Bebidas",image:"https://images.unsplash.com/photo-1544145945-f90425340c7e?w=900&q=85",tags:["Tradicional"],available:true},
+      {id:"demo7",name:"Fresco de ensalada",description:"Refrescante mezcla de frutas de temporada.",price:1.75,category:"Bebidas",image:"https://images.unsplash.com/photo-1513558161293-cdad765edfd47?w=900&q=85",tags:[],available:true},
+      {id:"demo8",name:"Torrejas en miel",description:"Torrejas doradas bañadas en miel de panela y canela.",price:2.50,category:"Postres",image:"https://images.unsplash.com/photo-1488477181946-6428a0291777?w=900&q=85",tags:["Hecho en casa"],available:true}
     ];
 
     const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
@@ -365,21 +436,26 @@
         </picture>
           <div class="product-info"><div class="product-top"><div><h3>${escapeHTML(p.name)}</h3><span class="price">${money(Number(p.price)||0)}</span></div>
           <button class="add" aria-label="Agregar ${escapeHTML(p.name)}" data-add="${escapeHTML(p.id)}">+</button></div>
-          <p>${escapeHTML(p.description||"Delicioso y preparado para ti.")}</p></div></article>`).join(""):'<div class="empty">No hay productos que coincidan con tu búsqueda.</div>';
+          <p>${escapeHTML(p.description||"Preparado en casa con ingredientes frescos.")}</p>${(p.tags||[]).map(tag=>`<span class="dish-tag">${escapeHTML(tag)}</span>`).join("")}</div></article>`).join(""):'<div class="empty">No hay productos que coincidan con tu búsqueda.</div>';
       document.querySelectorAll("[data-add]").forEach(b=>b.addEventListener("click",()=>addToCart(b.dataset.add)));
     }
     function addToCart(id){
       const p=products.find(x=>String(x.id)===String(id));if(!p)return;
-      const found=cart.find(x=>String(x.id)===String(id));found?found.qty++:cart.push({...p,qty:1});renderCart();notify("¡Agregado a tu pedido!");
+      const found=cart.find(x=>String(x.id)===String(id));
+      if(found)found.qty++;else cart.push({...p,qty:1,note:""});
+      renderCart();notify(`${p.name} añadido`);
+      const fab=document.querySelector(".cart-fab");fab.classList.remove("cart-bump");void fab.offsetWidth;fab.classList.add("cart-bump");
     }
     function changeQty(id,delta){const item=cart.find(x=>String(x.id)===String(id));if(!item)return;item.qty+=delta;if(item.qty<=0)cart=cart.filter(x=>String(x.id)!==String(id));renderCart()}
     function renderCart(){
       const qty=cart.reduce((s,x)=>s+x.qty,0),total=cart.reduce((s,x)=>s+x.price*x.qty,0);
       document.getElementById("cartCount").textContent=qty;document.getElementById("cartTotal").textContent=money(total);
-      document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line"><img src="${escapeHTML(x.image||"")}" alt=""><div class="meta"><b>${escapeHTML(x.name)}</b><br><small>${money(x.price)} c/u</small></div><div class="qty"><button data-minus="${escapeHTML(x.id)}">−</button><b>${x.qty}</b><button data-plus="${escapeHTML(x.id)}">+</button></div></div>`).join(""):'<div class="empty">Tu carrito está vacío. ¡Agrega algo rico!</div>';
-      document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.minus,-1));document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.plus,1));
+      document.getElementById("cartItems").innerHTML=cart.length?cart.map(x=>`<div class="cart-line cart-line-edit"><img src="${escapeHTML(x.image||"")}" alt=""><div class="meta"><b>${escapeHTML(x.name)}</b><br><small>${money(x.price)} c/u</small><label class="form-label" for="note-${escapeHTML(x.id)}">Nota para este plato</label><input class="field item-note" id="note-${escapeHTML(x.id)}" data-note="${escapeHTML(x.id)}" value="${escapeHTML(x.note||"")}" placeholder="Ej. sin picante"></div><div class="qty"><button aria-label="Restar" data-minus="${escapeHTML(x.id)}">−</button><b>${x.qty}</b><button aria-label="Sumar" data-plus="${escapeHTML(x.id)}">+</button></div></div>`).join(""):'<div class="empty">Tu pedido está vacío. Explora el menú y elige algo rico.</div>';
+      document.querySelectorAll("[data-minus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.minus,-1));
+      document.querySelectorAll("[data-plus]").forEach(b=>b.onclick=()=>changeQty(b.dataset.plus,1));
+      document.querySelectorAll("[data-note]").forEach(input=>input.oninput=()=>{const item=cart.find(x=>String(x.id)===input.dataset.note);if(item)item.note=input.value});
     }
-    window.openCart=()=>{document.getElementById("drawer").classList.add("show");document.getElementById("overlay").classList.add("show")};
+    window.openCart=()=>{document.getElementById("drawer").classList.add("show");document.getElementById("overlay").classList.add("show");document.getElementById("drawer").querySelector(".close").focus()};
     window.closeCart=()=>{document.getElementById("drawer").classList.remove("show");document.getElementById("overlay").classList.remove("show")};
     function updateAdminButton(){
       const b=document.getElementById("adminLoginBtn");
@@ -426,18 +502,34 @@
       }catch(e){console.error(e);notify("No se pudo guardar. Revisa las reglas de Firestore.")}
     });
 
-    window.checkout=async()=>{
-      if(!cart.length)return notify("Agrega productos antes de pedir.");
-      const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),notes=document.getElementById("customerNotes").value.trim();
-      if(!name||!phone||!address)return notify("Completa nombre, teléfono y dirección.");
-      const total=cart.reduce((s,x)=>s+x.price*x.qty,0);
-      const order={customer:{name,phone,address},items:cart.map(x=>({productId:x.id,name:x.name,price:Number(x.price),quantity:x.qty})),notes,total,status:"pendiente",createdAt:serverTimestamp()};
-      if(firebaseReady){try{await addDoc(collection(db,"orders"),order)}catch(e){console.error(e);notify("No se guardó en Firebase; se abrirá WhatsApp.")}}
-      const lines=cart.map(x=>`• ${x.qty} x ${x.name} — ${money(x.price*x.qty)}`).join("\n");
-      const message=`🍔 *NUEVO PEDIDO*\n\n${lines}\n\n*Total: ${money(total)}*\n\n👤 ${name}\n📞 ${phone}\n📍 ${address}\n${notes?`📝 ${notes}\n`:""}\n¡Gracias!`;
-      const url=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      window.open(url,"_blank","noopener");cart=[];renderCart();closeCart();notify("Pedido preparado para WhatsApp.");
-    };
+    let pendingWhatsAppUrl="";
+    const checkoutForm=document.getElementById("checkoutForm");
+    document.querySelectorAll('input[name="fulfillment"]').forEach(r=>r.addEventListener("change",()=>{
+      const delivery=document.querySelector('input[name="fulfillment"]:checked').value==="Envío a domicilio";
+      document.getElementById("addressGroup").hidden=!delivery;
+      document.getElementById("customerAddress").required=delivery;
+    }));
+    checkoutForm.addEventListener("submit",async event=>{
+      event.preventDefault();document.getElementById("formError").textContent="";
+      if(!cart.length){document.getElementById("formError").textContent="Agrega al menos un plato antes de confirmar.";return}
+      if(!checkoutForm.reportValidity())return;
+      const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim();
+      const fulfillment=document.querySelector('input[name="fulfillment"]:checked').value;
+      const address=fulfillment==="Envío a domicilio"?document.getElementById("customerAddress").value.trim():"Recoger en local";
+      const notes=document.getElementById("customerNotes").value.trim();
+      const total=cart.reduce((sum,item)=>sum+Number(item.price)*item.qty,0);
+      const items=cart.map(item=>({productId:item.id,name:item.name,price:Number(item.price),quantity:item.qty,note:item.note||""}));
+      const order={customer:{name,phone,address},fulfillment,items,notes,total,status:"pendiente",createdAt:serverTimestamp()};
+      const lines=items.map(item=>`• ${item.quantity} × ${item.name} — ${money(item.price*item.quantity)}${item.note?`\\n  Nota: ${item.note}`:""}`).join("\\n");
+      const message=`*ALMUERZOS Y TÍPICOS NIÑA ISA*\\nSolicitud de pedido\\n\\n${lines}\\n\\n*Total estimado: ${money(total)}*\\nModalidad: ${fulfillment}\\nNombre: ${name}\\nWhatsApp: ${phone}\\n${fulfillment==="Envío a domicilio"?`Dirección: ${address}\\n`:""}${notes?`Indicaciones: ${notes}\\n`:""}\\n¡Gracias!`;
+      pendingWhatsAppUrl=`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      if(firebaseReady){try{await addDoc(collection(db,"orders"),order)}catch(e){console.error("No se guardó el pedido:",e);notify("No se pudo guardar en línea; puedes continuar por WhatsApp.")}}
+      checkoutForm.hidden=true;document.getElementById("confirmation").hidden=false;
+      document.getElementById("confirmationText").textContent=`Gracias, ${name}. Revisa el resumen y continúa en WhatsApp para confirmar disponibilidad y, si aplica, el envío.`;
+      document.getElementById("confirmationSummary").innerHTML=`<b>${escapeHTML(fulfillment)}</b><br>${items.map(i=>`${i.quantity} × ${escapeHTML(i.name)}${i.note?` <small>(${escapeHTML(i.note)})</small>`:""} — ${money(i.price*i.quantity)}`).join("<br>")}<hr><b>Total estimado: ${money(total)}</b><br>${escapeHTML(name)} · ${escapeHTML(phone)}<br>${fulfillment==="Envío a domicilio"?escapeHTML(address):""}`;
+      document.getElementById("sendWhatsAppBtn").onclick=()=>window.open(pendingWhatsAppUrl,"_blank","noopener");
+      cart=[];renderCart();notify("Solicitud lista. ¡Gracias!");
+    });
     // Versículos breves de dominio público (Reina-Valera 1909).
     // La selección depende del día local: cambia automáticamente cada medianoche,
     // sin llamadas a APIs ni costos adicionales.
