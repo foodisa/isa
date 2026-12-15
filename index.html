@@ -12,6 +12,11 @@
     :root{--bg:#101216;--panel:#191c22;--panel2:#20242c;--text:#f7f7f4;--muted:#a7abb4;--accent:#ff7043;--accent2:#ffb14a;--line:#2d323c}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"DM Sans",sans-serif;overflow-x:hidden}
     button,input,textarea{font:inherit}button{cursor:pointer}.container{width:min(1160px,92%);margin:auto}
+    .admin-btn{border:1px solid #454b56;background:transparent;color:#f4f4f4;border-radius:999px;padding:11px 15px;font-weight:700}
+    .admin-panel{display:none;background:#171a20;border:1px solid var(--line);border-radius:22px;padding:22px;margin:25px auto 5px}
+    .admin-panel.show{display:block}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.admin-card{background:#20242c;border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}
+    .admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{border:1px solid var(--line);background:#292e38;color:white;border-radius:9px;padding:8px 11px}
+    .admin-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
     .nav{height:76px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:#101216eF;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff0d}
     .brand{font:800 25px Outfit,sans-serif;letter-spacing:1px}.brand span{color:var(--accent)}.navlinks{display:flex;gap:25px}.navlinks a{color:#d9dbe0;text-decoration:none;font-size:14px}.navlinks a:hover{color:var(--accent)}
     .btn{border:0;border-radius:999px;padding:13px 20px;background:linear-gradient(110deg,var(--accent),var(--accent2));color:#171717;font-weight:800;box-shadow:0 8px 24px #ff704333;transition:.25s}.btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #ff704355}
@@ -46,7 +51,7 @@
     footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     .cart-fab{position:fixed;right:22px;bottom:22px;z-index:30;border:0;border-radius:50px;padding:15px 20px;background:var(--accent);color:#171717;font-weight:800;box-shadow:0 10px 35px #0008}.count{background:#171717;color:white;border-radius:20px;padding:3px 7px;margin-left:5px}
     .overlay{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:.25s}.overlay.show{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:41;right:0;top:0;height:100dvh;width:min(440px,100%);background:#171a20;padding:24px;transform:translateX(105%);transition:.3s;overflow:auto;border-left:1px solid var(--line)}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:var(--panel2);color:white;border-radius:50%;width:38px;height:38px;font-size:20px}.cart-line{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cart-line img{width:65px;height:65px;object-fit:cover;border-radius:12px}.cart-line .meta{flex:1}.cart-line small{color:var(--muted)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;background:var(--panel2);color:white;border-radius:8px;width:26px;height:26px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:22px 0}.field{width:100%;background:#22262e;color:white;border:1px solid #3a404b;border-radius:12px;padding:13px;margin:7px 0 13px;outline:none}.field:focus{border-color:var(--accent)}.full{width:100%}.hint{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;z-index:60;left:50%;bottom:90px;transform:translate(-50%,20px);background:#f7f7f4;color:#151515;padding:12px 18px;border-radius:30px;font-weight:700;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px;text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:300px}.hero-art img{max-width:330px}.float-tag.one{left:3%}.float-tag.two{right:2%}.grid{grid-template-columns:repeat(2,1fr)}.product img{height:155px}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:760px){.admin-grid{grid-template-columns:1fr}.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px;text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:300px}.hero-art img{max-width:330px}.float-tag.one{left:3%}.float-tag.two{right:2%}.grid{grid-template-columns:repeat(2,1fr)}.product img{height:155px}.section-head{align-items:start;flex-direction:column}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.product img{height:210px}.hero h1{font-size:48px}.banner{align-items:flex-start;flex-direction:column}.brand{font-size:22px}}
   </style>
 </head>
@@ -55,7 +60,7 @@
   <header class="nav"><div class="container" style="display:flex;align-items:center;justify-content:space-between">
     <div class="brand">NIÑA ISA<span>.</span></div>
     <nav class="navlinks"><a href="#inicio">Inicio</a><a href="#menu">Menú</a><a href="#contacto">Contacto</a></nav>
-    <button class="btn" onclick="openCart()">Ver pedido 🛒</button>
+    <div style="display:flex;gap:8px;align-items:center"><button class="admin-btn" id="adminLoginBtn">Admin</button><button class="btn" onclick="openCart()">Ver pedido 🛒</button></div>
   </div></header>
   <main>
     <section class="container" aria-label="Versículo del día">
@@ -85,6 +90,29 @@
       <div class="filters" id="filters"></div><div class="grid" id="products"></div>
       <div class="pagination" id="pagination" hidden><button id="loadMore">Cargar más</button><span id="pageInfo"></span></div>
     </section>
+    <section class="container admin-panel" id="adminPanel" aria-label="Panel de administración">
+      <div class="section-head"><div><div class="eyebrow">Administración privada</div><h2>Panel de Niña Isa</h2><p id="adminIdentity">Sesión administrativa</p></div><button class="outline" id="adminLogoutBtn">Cerrar sesión</button></div>
+      <div class="admin-grid">
+        <div class="admin-card">
+          <h3 style="font-family:Outfit">Agregar producto</h3>
+          <input class="field" id="pName" placeholder="Nombre del producto">
+          <input class="field" id="pCategory" placeholder="Categoría (Almuerzos, Típicos...)">
+          <input class="field" id="pPrice" type="number" min="0" step="0.01" placeholder="Precio USD">
+          <input class="field" id="pImage" placeholder="URL de imagen (WebP, AVIF o JPG)">
+          <textarea class="field" id="pDescription" rows="2" placeholder="Descripción"></textarea>
+          <button class="btn full" id="saveProductBtn">Guardar producto</button>
+          <p class="hint">La imagen debe estar alojada en una URL pública HTTPS. Más adelante podemos conectar Firebase Storage para subir archivos.</p>
+        </div>
+        <div class="admin-card">
+          <h3 style="font-family:Outfit">Productos publicados</h3>
+          <div id="adminProducts"><p class="hint">Cargando productos…</p></div>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h3 style="font-family:Outfit">Pedidos recibidos</h3>
+        <div id="adminOrders"><p class="hint">Cargando pedidos…</p></div>
+      </div>
+    </section>
     <section class="container section" id="contacto"><div class="banner"><div><h2>¿Ya se te antojó?</h2><p>Arma tu pedido y envíanoslo directamente por WhatsApp.</p></div><button class="btn" onclick="openCart()">Pedir ahora →</button></div></section>
   </main>
   <footer><div class="container footer-inner"><div class="brand">NIÑA ISA<span>.</span></div><div>© <span id="year"></span> Almuerzos y Típicos Niña Isa. Hecho con cariño.</div><div>Pedidos por WhatsApp</div></div></footer>
@@ -105,7 +133,8 @@
   <script type="module">
     // 1) Reemplaza estos valores con los datos de tu proyecto Firebase.
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getFirestore, collection, getDocs, addDoc, serverTimestamp, query, orderBy, startAfter, limit, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getFirestore, collection, getDocs, addDoc, serverTimestamp, query, orderBy, startAfter, limit, where, doc, updateDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyASc2ogSX75VRZVho1JAeRPnaRWjDny86Y",
@@ -115,8 +144,9 @@
       messagingSenderId: "538204679052",
       appId: "1:538204679052:web:93916a2948a31c3852c4a9"
     };
-    const WHATSAPP_NUMBER = "50300000000"; // Número con código de país, solo dígitos.
-    let db = null, firebaseReady = false;
+    const WHATSAPP_NUMBER = "50300000000"; // Reemplaza por el WhatsApp real del negocio.
+    const ADMIN_EMAIL = "Foodisa2026@gmail.com";
+    let db = null, auth = null, firebaseReady = false, isAdmin = false, currentUser = null;
     let products = [], cart = [];
     let activeCategory = "Todos";
     const PAGE_SIZE = 9;
@@ -201,8 +231,15 @@
         products=demoProducts;hasMoreProducts=false;renderFilters();renderProducts();return;
       }
       try{
-        const app=initializeApp(firebaseConfig);db=getFirestore(app);firebaseReady=true;
+        const app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app);firebaseReady=true;
         document.getElementById("connection").textContent="● Firebase conectado";
+        onAuthStateChanged(auth,async user=>{
+          currentUser=user;
+          isAdmin=Boolean(user && user.email && user.email.toLowerCase()===ADMIN_EMAIL.toLowerCase() && user.emailVerified);
+          updateAdminButton();
+          if(isAdmin){document.getElementById("adminIdentity").textContent=`Sesión: ${user.email}`;await refreshAdminData()}
+          else{document.getElementById("adminPanel").classList.remove("show")}
+        });
         await loadProductPage({reset:true});
       }catch(e){
         console.error(e);document.getElementById("connection").textContent="No se pudo conectar · vista previa";
@@ -250,6 +287,51 @@
     }
     window.openCart=()=>{document.getElementById("drawer").classList.add("show");document.getElementById("overlay").classList.add("show")};
     window.closeCart=()=>{document.getElementById("drawer").classList.remove("show");document.getElementById("overlay").classList.remove("show")};
+    function updateAdminButton(){
+      const b=document.getElementById("adminLoginBtn");
+      b.textContent=isAdmin?"Panel admin":"Admin";
+      b.onclick=async()=>{
+        if(isAdmin){document.getElementById("adminPanel").classList.toggle("show");if(document.getElementById("adminPanel").classList.contains("show")){document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});await refreshAdminData()}return}
+        if(!auth)return notify("Primero configura Firebase.");
+        try{const provider=new GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await signInWithPopup(auth,provider)}
+        catch(e){console.error(e);notify("No se pudo iniciar sesión con Google.")}
+      };
+    }
+    document.getElementById("adminLogoutBtn").addEventListener("click",async()=>{
+      if(auth)await signOut(auth);document.getElementById("adminPanel").classList.remove("show");notify("Sesión cerrada.");
+    });
+    async function refreshAdminData(){
+      if(!isAdmin||!db)return;
+      await Promise.all([loadAdminProducts(),loadAdminOrders()]);
+    }
+    async function loadAdminProducts(){
+      const snap=await getDocs(query(collection(db,"products"),orderBy("nameLower"),limit(100)));
+      const rows=snap.docs.map(d=>({id:d.id,...d.data()}));
+      document.getElementById("adminProducts").innerHTML=rows.length?rows.map(p=>`
+        <div class="admin-row"><div><b>${escapeHTML(p.name||"Sin nombre")}</b><br><small class="hint">${money(Number(p.price)||0)} · ${escapeHTML(p.category||"")}</small></div>
+        <div class="admin-actions"><button data-toggle="${p.id}" data-active="${p.available!==false}">${p.available===false?"Activar":"Ocultar"}</button><button data-delete="${p.id}">Eliminar</button></div></div>`).join(""):'<p class="hint">Todavía no hay productos guardados.</p>';
+      document.querySelectorAll("[data-toggle]").forEach(b=>b.onclick=async()=>{await updateDoc(doc(db,"products",b.dataset.toggle),{available:b.dataset.active!=="true"});productRequestCache.clear();lastProductDoc=null;hasMoreProducts=true;await loadProductPage({reset:true});await loadAdminProducts()});
+      document.querySelectorAll("[data-delete]").forEach(b=>b.onclick=async()=>{if(confirm("¿Eliminar este producto?")){await deleteDoc(doc(db,"products",b.dataset.delete));productRequestCache.clear();lastProductDoc=null;hasMoreProducts=true;await loadProductPage({reset:true});await loadAdminProducts()}});
+    }
+    async function loadAdminOrders(){
+      const snap=await getDocs(query(collection(db,"orders"),orderBy("createdAt","desc"),limit(50)));
+      document.getElementById("adminOrders").innerHTML=snap.empty?'<p class="hint">Aún no hay pedidos.</p>':snap.docs.map(d=>{
+        const o=d.data(),c=o.customer||{},items=(o.items||[]).map(i=>`${i.quantity}× ${escapeHTML(i.name)}`).join(", ");
+        return `<div class="admin-row"><div><b>${escapeHTML(c.name||"Cliente")}</b><br><small class="hint">${escapeHTML(items)} · ${money(Number(o.total)||0)}<br>${escapeHTML(c.phone||"")} · ${escapeHTML(c.address||"")}</small></div><select class="field" style="width:auto;margin:0" data-status="${d.id}">${["pendiente","confirmado","preparando","listo","entregado","cancelado"].map(st=>`<option ${o.status===st?"selected":""}>${st}</option>`).join("")}</select></div>`;
+      }).join("");
+      document.querySelectorAll("[data-status]").forEach(sel=>sel.onchange=async()=>{await updateDoc(doc(db,"orders",sel.dataset.status),{status:sel.value});notify("Estado del pedido actualizado.")});
+    }
+    document.getElementById("saveProductBtn").addEventListener("click",async()=>{
+      if(!isAdmin||!db)return notify("Acceso administrativo requerido.");
+      const name=document.getElementById("pName").value.trim(),category=document.getElementById("pCategory").value.trim(),price=Number(document.getElementById("pPrice").value),image=document.getElementById("pImage").value.trim(),description=document.getElementById("pDescription").value.trim();
+      if(!name||!category||!Number.isFinite(price)||price<0)return notify("Completa nombre, categoría y precio válido.");
+      try{
+        await addDoc(collection(db,"products"),{name,nameLower:name.toLowerCase(),category,price,image,description,available:true,createdAt:serverTimestamp(),updatedAt:serverTimestamp()});
+        ["pName","pCategory","pPrice","pImage","pDescription"].forEach(id=>document.getElementById(id).value="");
+        productRequestCache.clear();lastProductDoc=null;hasMoreProducts=true;searchTerm="";document.getElementById("productSearch").value="";await loadProductPage({reset:true});await loadAdminProducts();notify("Producto guardado.");
+      }catch(e){console.error(e);notify("No se pudo guardar. Revisa las reglas de Firestore.")}
+    });
+
     window.checkout=async()=>{
       if(!cart.length)return notify("Agrega productos antes de pedir.");
       const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),notes=document.getElementById("customerNotes").value.trim();
