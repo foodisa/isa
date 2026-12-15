@@ -49,9 +49,36 @@
     .pagination span{font-size:12px;color:var(--muted)}
     .banner{background:linear-gradient(110deg,#29232a,#30241f);border:1px solid #ff704333;border-radius:25px;padding:30px;display:flex;align-items:center;justify-content:space-between;gap:20px}.banner h2{font:700 30px Outfit;margin:0 0 8px}.banner p{color:var(--muted);margin:0}
     footer{padding:35px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .mobile-nav{display:none}
     .cart-fab{position:fixed;right:22px;bottom:22px;z-index:30;border:0;border-radius:50px;padding:15px 20px;background:var(--accent);color:#171717;font-weight:800;box-shadow:0 10px 35px #0008}.count{background:#171717;color:white;border-radius:20px;padding:3px 7px;margin-left:5px}
     .overlay{position:fixed;inset:0;background:#0009;z-index:40;opacity:0;pointer-events:none;transition:.25s}.overlay.show{opacity:1;pointer-events:auto}.drawer{position:fixed;z-index:41;right:0;top:0;height:100dvh;width:min(440px,100%);background:#171a20;padding:24px;transform:translateX(105%);transition:.3s;overflow:auto;border-left:1px solid var(--line)}.drawer.show{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:var(--panel2);color:white;border-radius:50%;width:38px;height:38px;font-size:20px}.cart-line{display:flex;gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}.cart-line img{width:65px;height:65px;object-fit:cover;border-radius:12px}.cart-line .meta{flex:1}.cart-line small{color:var(--muted)}.qty{display:flex;align-items:center;gap:9px}.qty button{border:0;background:var(--panel2);color:white;border-radius:8px;width:26px;height:26px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:800;margin:22px 0}.field{width:100%;background:#22262e;color:white;border:1px solid #3a404b;border-radius:12px;padding:13px;margin:7px 0 13px;outline:none}.field:focus{border-color:var(--accent)}.full{width:100%}.hint{font-size:12px;color:var(--muted);line-height:1.5}.toast{position:fixed;z-index:60;left:50%;bottom:90px;transform:translate(-50%,20px);background:#f7f7f4;color:#151515;padding:12px 18px;border-radius:30px;font-weight:700;opacity:0;transition:.25s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
-    @media(max-width:760px){.admin-grid{grid-template-columns:1fr}.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:45px;text-align:center}.hero p{margin:auto}.hero-actions{justify-content:center}.hero-art{min-height:300px}.hero-art img{max-width:330px}.float-tag.one{left:3%}.float-tag.two{right:2%}.grid{grid-template-columns:repeat(2,1fr)}.product img{height:155px}.section-head{align-items:start;flex-direction:column}}
+    @media(max-width:760px){
+      .admin-grid{grid-template-columns:1fr}.navlinks{display:none}
+      .nav{height:64px}.nav .container{width:94%}.brand{font-size:21px}
+      .nav .btn{padding:10px 13px;font-size:12px}.admin-btn{padding:9px 11px;font-size:12px}
+      .hero{grid-template-columns:1fr;padding:34px 0 35px;text-align:left;gap:8px;min-height:unset}
+      .hero h1{font-size:clamp(40px,11vw,58px);max-width:520px}
+      .hero p{margin:0;font-size:14px;line-height:1.65}.hero-actions{justify-content:flex-start;margin-top:20px}
+      .hero-art{min-height:230px;margin-top:10px}.hero-art img{max-width:260px}.float-tag{font-size:12px;padding:9px 12px}
+      .float-tag.one{left:2%;top:12%}.float-tag.two{right:2%;bottom:12%}
+      .section{padding:34px 0 48px}.section-head{align-items:start;flex-direction:column;gap:8px}
+      .section h2{font-size:31px}.filters{flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 12px;margin-right:-4%;scrollbar-width:none}
+      .filters::-webkit-scrollbar{display:none}.filter{white-space:nowrap;flex:none}
+      .search-row{max-width:none}.search-box{font-size:14px}
+      .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+      .product{border-radius:17px}.product img{height:clamp(118px,34vw,170px)}
+      .product-info{padding:12px}.product h3{font-size:15px;line-height:1.2}.product p{font-size:11px;line-height:1.4;margin:7px 0 10px}
+      .product .price{font-size:13px}.add{width:31px;height:31px;font-size:20px}
+      .daily-verse{margin-top:14px}.banner{padding:22px;border-radius:20px}
+      footer{padding-bottom:100px}
+      .mobile-nav{display:flex;position:fixed;z-index:29;left:12px;right:12px;bottom:12px;height:64px;padding:7px 10px;align-items:center;justify-content:space-around;gap:5px;border:1px solid #ffffff1a;border-radius:20px;background:#171a20ed;backdrop-filter:blur(18px);box-shadow:0 12px 40px #0009}
+      .mobile-nav a,.mobile-nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#b8bdc7;text-decoration:none;font-size:10px;border:0;background:transparent;padding:4px}
+      .mobile-nav .nav-icon{font-size:19px;line-height:1.1}.mobile-nav .active{color:var(--accent2)}
+      .cart-fab{right:18px;bottom:88px;padding:12px 16px;font-size:12px}
+      .drawer{padding:19px}.toast{bottom:165px}
+    }
+    @media(max-width:390px){.grid{gap:9px}.product-info{padding:10px}.product h3{font-size:14px}.product p{font-size:10px}.product img{height:118px}.hero-art img{max-width:225px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
     @media(max-width:480px){.grid{grid-template-columns:1fr}.product img{height:210px}.hero h1{font-size:48px}.banner{align-items:flex-start;flex-direction:column}.brand{font-size:22px}}
   </style>
 </head>
@@ -116,6 +143,12 @@
     <section class="container section" id="contacto"><div class="banner"><div><h2>¿Ya se te antojó?</h2><p>Arma tu pedido y envíanoslo directamente por WhatsApp.</p></div><button class="btn" onclick="openCart()">Pedir ahora →</button></div></section>
   </main>
   <footer><div class="container footer-inner"><div class="brand">NIÑA ISA<span>.</span></div><div>© <span id="year"></span> Almuerzos y Típicos Niña Isa. Hecho con cariño.</div><div>Pedidos por WhatsApp</div></div></footer>
+  <nav class="mobile-nav" aria-label="Navegación móvil">
+    <a href="#inicio" class="active"><span class="nav-icon">⌂</span><span>Inicio</span></a>
+    <a href="#menu"><span class="nav-icon">☰</span><span>Menú</span></a>
+    <button onclick="openCart()"><span class="nav-icon">🛒</span><span>Pedido</span></button>
+    <a href="#contacto"><span class="nav-icon">☎</span><span>Contacto</span></a>
+  </nav>
   <button class="cart-fab" onclick="openCart()">🛒 Mi pedido <span class="count" id="cartCount">0</span></button>
   <div class="overlay" id="overlay" onclick="closeCart()"></div>
   <aside class="drawer" id="drawer"><div class="drawer-head"><h2 style="font-family:Outfit">Tu pedido 🛒</h2><button class="close" onclick="closeCart()">×</button></div>
@@ -384,6 +417,22 @@
     document.getElementById("year").textContent=new Date().getFullYear();
     document.getElementById("productSearch").addEventListener("input",e=>scheduleSearch(e.target.value));
     document.getElementById("loadMore").addEventListener("click",()=>loadProductPage());
+    // Animación de entrada suave al desplazarse, sin dependencias externas.
+    const revealObserver = new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add("revealed");revealObserver.unobserve(entry.target)}
+      });
+    },{threshold:.08});
+    const revealStyle=document.createElement("style");
+    revealStyle.textContent=".product,.banner,.daily-verse{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}.product.revealed,.banner.revealed,.daily-verse.revealed{opacity:1;transform:translateY(0)}";
+    document.head.appendChild(revealStyle);
+    function observeReveal(){document.querySelectorAll(".product:not(.revealed),.banner:not(.revealed),.daily-verse:not(.revealed)").forEach(el=>revealObserver.observe(el))}
+    const productContainer=document.getElementById("products");
+    new MutationObserver(observeReveal).observe(productContainer,{childList:true});
+    observeReveal();
+    document.querySelectorAll(".mobile-nav a").forEach(a=>a.addEventListener("click",()=>{
+      document.querySelectorAll(".mobile-nav a").forEach(x=>x.classList.remove("active"));a.classList.add("active");
+    }));
     renderCart();initFirebase();
   </script>
 </body>
