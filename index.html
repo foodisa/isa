@@ -108,12 +108,12 @@
     import { getFirestore, collection, getDocs, addDoc, serverTimestamp, query, orderBy, startAfter, limit, where } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      apiKey: "TU_API_KEY",
-      authDomain: "TU_PROYECTO.firebaseapp.com",
-      projectId: "TU_PROJECT_ID",
-      storageBucket: "TU_PROYECTO.appspot.com",
-      messagingSenderId: "TU_MESSAGING_SENDER_ID",
-      appId: "TU_APP_ID"
+      apiKey: "AIzaSyASc2ogSX75VRZVho1JAeRPnaRWjDny86Y",
+      authDomain: "nina-isa-web.firebaseapp.com",
+      projectId: "nina-isa-web",
+      storageBucket: "nina-isa-web.firebasestorage.app",
+      messagingSenderId: "538204679052",
+      appId: "1:538204679052:web:93916a2948a31c3852c4a9"
     };
     const WHATSAPP_NUMBER = "50300000000"; // Número con código de país, solo dígitos.
     let db = null, firebaseReady = false;
@@ -137,7 +137,7 @@
     const money = n => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD"}).format(n);
     const escapeHTML = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
     function notify(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
-    function validConfig(){return firebaseConfig.apiKey!=="TU_API_KEY" && firebaseConfig.projectId!=="TU_PROJECT_ID"}
+    function validConfig(){return Boolean(firebaseConfig.apiKey && firebaseConfig.projectId==="nina-isa-web" && firebaseConfig.appId)}
     function showSkeletons(count=6){
       document.getElementById("products").innerHTML=Array.from({length:count},()=>`
         <div class="skeleton-card" aria-hidden="true"><div class="skeleton skeleton-photo"></div>
